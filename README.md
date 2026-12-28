@@ -11,23 +11,23 @@ Crea una o più macchine virtuali Windows 11 su VirtualBox con configurazione mi
 
 ## Struttura
 
-```
+```ini
 win11-vm-lab/
-├── GUIDA-CLI.md                # guida passo passo da riga di comando
-├── config.env                  # parametri del lab (non versionato: contiene la password)
-├── config.env.example          # modello di config.env, senza password reale
+├── GUIDA-CLI.md                  # guida passo passo da riga di comando
+├── config.env                    # parametri del lab (non versionato: contiene la password)
+├── config.env.example            # modello di config.env, senza password reale
 ├── Scarica-MediaCreationTool.ps1 # scarica e avvia il Media Creation Tool per creare Windows.iso
-├── Crea-VM-Windows11.ps1       # crea le VM su Windows (-Count N opzionale)
-├── delete-vms.ps1              # cancella le VM del lab su Windows
-├── create-vms.sh               # crea le VM su Linux/macOS
-├── delete-vms.sh               # cancella le VM del lab su Linux/macOS
-├── pulizia-windows.ps1         # rimuove app preinstallate superflue (da eseguire in Windows)
-├── PULIZIA-GUIDA.md            # come usare lo script di pulizia
-├── .gitignore                  # esclude ISO, dischi virtuali, config.env e tool scaricati
+├── create-vms.ps1                # crea le VM su Windows (-Count N opzionale)
+├── delete-vms.ps1                # cancella le VM del lab su Windows
+├── create-vms.sh                 # crea le VM su Linux/macOS
+├── delete-vms.sh                 # cancella le VM del lab su Linux/macOS
+├── pulizia-windows.ps1           # rimuove app preinstallate superflue (da eseguire in Windows)
+├── PULIZIA-GUIDA.md              # come usare lo script di pulizia
+├── .gitignore                    # esclude ISO, dischi virtuali, config.env e tool scaricati
 ├── unattend/
-│   └── autounattend.xml        # risposta automatica dell'installazione Windows
+│   └── autounattend.xml          # risposta automatica dell'installazione Windows
 └── post-install/
-    └── setup.ps1               # eseguito al primo avvio: winget, OpenSSH e impostazioni base
+    └── setup.ps1                 # eseguito al primo avvio: winget, OpenSSH e impostazioni base
 ```
 
 ## Configurazione
@@ -75,6 +75,7 @@ Nel programma scegli "Crea supporti di installazione per un altro PC", lingua It
 2. Lancia lo script per il tuo sistema:
    - Linux/macOS: `bash create-vms.sh`
    - Windows: `.\Crea-VM-Windows11.ps1` (oppure `.\Crea-VM-Windows11.ps1 -Count 4` per creare un numero diverso di VM da `VM_NAMES`)
+
 3. Ogni VM viene creata con una ISO di installazione che include `autounattend.xml`: l'installazione procede senza interazione fino al desktop.
 4. Al primo avvio `setup.ps1` installa gli applicativi in `APPS` e abilita OpenSSH Server.
 
