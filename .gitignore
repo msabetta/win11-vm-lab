@@ -1,0 +1,11 @@
+# ISO e dischi virtuali
+*.iso
+*.vdi
+*.vmdk
+*.part
+
+# Contiene la password: versiona solo il modello
+config.env
+
+
+MediaCreationToolW11.exe
